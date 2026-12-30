@@ -7,6 +7,15 @@ provider:
   region: us-west-2
   memorySize: 3008
   timeout: 60
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - 'logs:CreateLogGroup'
+            - 'logs:TagResource'
+          Resource:
+            - 'arn:aws:logs:us-west-2:${aws:accountId}:log-group:/aws/lambda/${self:service}-${sls:stage}*'
 
 plugins:
   - serverless-plugin-datadog
